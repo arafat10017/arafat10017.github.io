@@ -9,7 +9,6 @@ import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://ranger-drax.github.io",
-  base: "/personal-portfolio",
   output: "static",
   integrations: [mdx(), sitemap()],
   vite: {
