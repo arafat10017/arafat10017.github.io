@@ -49,7 +49,11 @@ const { project, compact = false } = Astro.props;
           </a>
         )
       }
-      <span class="tabular-nums text-[var(--text-subtle)]">{project.year}</span>
+      {
+        !compact && (
+          <span class="tabular-nums text-[var(--text-subtle)]">{project.year}</span>
+        )
+      }
     </div>
   </div>
 
