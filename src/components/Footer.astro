@@ -1,0 +1,71 @@
+---
+import { PROFILE } from "../data/profile";
+---
+
+<footer class="mt-auto border-t border-[var(--border)]">
+  <div class="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <button
+        type="button"
+        data-copy-email={PROFILE.email}
+        class="inline-flex items-center gap-1.5 font-mono text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text)] cursor-pointer"
+      >
+        <span>{PROFILE.email}</span>
+        <span data-copy-status class="text-[11px] text-[var(--text-subtle)]">[copy]</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <a
+        href={PROFILE.socials.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--text)]"
+      >
+        GitHub
+      </a>
+      <a
+        href={PROFILE.socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--text)]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={PROFILE.socials.scholar}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--text)]"
+      >
+        Google Scholar
+      </a>
+      <span class="text-[var(--text-subtle)]">· {PROFILE.location}</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", async () => {
+        const email = btn.getAttribute("data-copy-email");
+        const status = btn.querySelector("[data-copy-status]");
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          if (status) {
+            status.textContent = "[copied]";
+            setTimeout(() => {
+              status.textContent = "[copy]";
+            }, 1800);
+          }
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  })();
+</script>

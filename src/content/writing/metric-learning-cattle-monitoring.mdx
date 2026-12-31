@@ -1,0 +1,33 @@
+---
+title: "Metric Learning & Multi-Task Vision for Livestock Monitoring"
+description: "Engineering takeaways from our Elsevier Q1 study on cattle disease grading, multi-view re-identification, and non-contact weight estimation."
+publishedAt: 2026-07-02
+tags: ["Computer Vision", "Metric Learning", "Research"]
+readingTime: "5 min read"
+---
+
+In our paper published in *Computers and Electronics in Agriculture* ([DOI: 10.1016/j.compag.2026.112050](https://doi.org/10.1016/j.compag.2026.112050)), we explored how three practical livestock monitoring tasks—disease classification with severity grading, individual animal re-identification, and non-contact weight estimation—can share a unified computer-vision pipeline.
+
+## Pipeline Overview
+
+Raw farm imagery varies heavily in viewpoint, illumination, and background clutter. Before downstream modeling, standardized **YOLO-based cropping** isolates the region of interest so feature extractors focus on morphological cues rather than barn backgrounds.
+
+## Individual Re-Identification via Metric Learning
+
+Rather than treating cattle identification as a closed-set classification problem (which fails whenever new animals join a herd), we framed it as **embedding learning** across multi-view images. We benchmarked **ResNet-50** and **ConvNeXt-Tiny** backbones under four loss formulations:
+
+- **Triplet Loss** with margin $\alpha$:
+
+$$
+\mathcal{L}_{\text{triplet}} = \max\Big(0,\; \|f(x_a) - f(x_p)\|_2^2 - \|f(x_a) - f(x_n)\|_2^2 + \alpha\Big)
+$$
+
+- **Supervised Contrastive Loss**, pulling same-identity views together across the batch.
+- **ArcFace**, enforcing angular margin separation on the hypersphere.
+- **Combined metric objectives**, balancing intra-class compactness and inter-class separation across four evaluation protocols.
+
+## Non-Contact Weight Estimation
+
+Using standardized crops and multi-view features, our weight-estimation ensemble achieved a validation coefficient of determination of $R^2 \approx 0.779$. Careful cross-validation also highlighted practical boundaries: estimation accuracy remains sensitive to extreme viewpoint shifts and dataset coverage.
+
+Code and reproducible evaluation scripts are open-sourced at [github.com/Ranger-DRAX/thesis_code_cattle](https://github.com/Ranger-DRAX/thesis_code_cattle).

@@ -1,0 +1,229 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { PROFILE } from "../data/profile";
+import { PROJECTS } from "../data/projects";
+import { PUBLICATIONS } from "../data/research";
+import { withBase } from "../utils/url";
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+const featuredPub = PUBLICATIONS[0];
+const recentPosts = (await getCollection("writing", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 2);
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="space-y-6">
+    <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-xs text-[var(--text-muted)]">
+      <span class="h-1.5 w-1.5 rounded-full bg-[var(--text)]" aria-hidden="true"></span>
+      <span>{PROFILE.status}</span>
+    </div>
+
+    <div class="space-y-3">
+      <h1 class="text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
+        {PROFILE.name}
+      </h1>
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-subtle)] sm:text-sm">
+        {PROFILE.headline}
+      </p>
+      <p class="max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+        {PROFILE.bio}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm">
+      <a
+        href={withBase("/cv")}
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--text)] bg-[var(--text)] px-3.5 py-1.5 font-medium text-[var(--bg)] transition-opacity hover:opacity-85"
+      >
+        Resume / CV →
+      </a>
+      <button
+        type="button"
+        data-copy-email={PROFILE.email}
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] cursor-pointer"
+      >
+        <span>Email</span>
+        <span data-copy-status class="text-[var(--text-subtle)]">[copy]</span>
+      </button>
+      <a
+        href={PROFILE.socials.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-2 py-1.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        GitHub ↗
+      </a>
+      <a
+        href={PROFILE.socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-2 py-1.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={PROFILE.socials.scholar}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-2 py-1.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        Scholar ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- Selected Work -->
+  <section class="mt-16 space-y-5">
+    <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+      <h2 class="text-sm font-medium uppercase tracking-wider text-[var(--text-subtle)] font-mono">
+        Selected Work
+      </h2>
+      <a
+        href={withBase("/projects")}
+        class="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        All {PROJECTS.length} projects →
+      </a>
+    </div>
+
+    <div class="grid gap-4">
+      {featuredProjects.map((project) => <ProjectCard project={project} compact />)}
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section class="mt-16 space-y-5">
+    <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+      <h2 class="text-sm font-medium uppercase tracking-wider text-[var(--text-subtle)] font-mono">
+        Experience
+      </h2>
+      <a
+        href={withBase("/cv")}
+        class="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        Full CV →
+      </a>
+    </div>
+
+    <ol class="space-y-7">
+      {
+        PROFILE.experience.map((exp) => (
+          <li class="relative pl-5 before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-[var(--border-strong)]">
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="text-sm font-medium text-[var(--text)] sm:text-base">{exp.role}</h3>
+              <span class="font-mono text-xs tabular-nums text-[var(--text-subtle)]">
+                {exp.period}
+              </span>
+            </div>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+              {exp.organization} · {exp.location}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              {exp.highlights[0]}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Featured Publication -->
+  <section class="mt-16 space-y-5">
+    <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+      <h2 class="text-sm font-medium uppercase tracking-wider text-[var(--text-subtle)] font-mono">
+        Featured Publication
+      </h2>
+      <a
+        href={withBase("/research")}
+        class="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+      >
+        Research & BibTeX →
+      </a>
+    </div>
+
+    <article class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-subtle)]">
+        <span>{featuredPub.venue}</span>
+        <span>{featuredPub.date}</span>
+      </div>
+      <h3 class="mt-2 text-base font-medium leading-snug text-[var(--text)]">
+        {featuredPub.title}
+      </h3>
+      <p class="mt-2 text-xs text-[var(--text-muted)]">
+        {featuredPub.venueMeta} · {featuredPub.supervisor}
+      </p>
+      <div class="mt-4 flex flex-wrap gap-4 font-mono text-xs">
+        <a
+          href={featuredPub.doiUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text)]"
+        >
+          DOI: {featuredPub.doi} ↗
+        </a>
+        {
+          featuredPub.codeUrl && (
+            <a
+              href={featuredPub.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text)] hover:decoration-[var(--text)]"
+            >
+              Code ↗
+            </a>
+          )
+        }
+      </div>
+    </article>
+  </section>
+
+  <!-- Recent Writing -->
+  {
+    recentPosts.length > 0 && (
+      <section class="mt-16 space-y-5">
+        <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+          <h2 class="text-sm font-medium uppercase tracking-wider text-[var(--text-subtle)] font-mono">
+            Writing & Notes
+          </h2>
+          <a
+            href={withBase("/writing")}
+            class="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+          >
+            All notes →
+          </a>
+        </div>
+
+        <ul class="divide-y divide-[var(--border)]">
+          {recentPosts.map((post) => (
+            <li class="py-3.5 first:pt-0 last:pb-0">
+              <a href={withBase(`/writing/${post.id}`)} class="group block">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <span class="text-sm font-medium text-[var(--text)] group-hover:underline group-hover:underline-offset-4">
+                    {post.data.title}
+                  </span>
+                  <time
+                    datetime={post.data.publishedAt.toISOString()}
+                    class="shrink-0 font-mono text-xs tabular-nums text-[var(--text-subtle)]"
+                  >
+                    {post.data.publishedAt.toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </time>
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {post.data.description}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+title: "Evaluating Retrieval-Augmented Generation Beyond Vibe Checks"
+description: "Notes on structuring RAG evaluation with faithfulness, answer relevancy, context precision, and context recall in legal and enterprise pipelines."
+publishedAt: 2026-11-18
+tags: ["RAG", "Evaluation", "LLMs", "Research"]
+readingTime: "4 min read"
+---
+
+When shipping retrieval-augmented generation (RAG) systems for high-stakes domains—such as legal document review in **Police GPT** or multi-format enterprise knowledge bases—overall answer fluency hides retrieval and grounding failures. Evaluating a RAG pipeline requires decomposing generation quality from retrieval quality.
+
+## Separating Retrieval from Generation
+
+A standard RAG response $y$ conditioned on query $q$ and retrieved context set $C = \{c_1, \dots, c_k\}$ can fail in two distinct ways:
+
+1. **Retrieval failure**: The retriever fails to surface the necessary evidence in $C$, or dilutes it with noisy chunks.
+2. **Generation failure**: The relevant evidence is present in $C$, yet the model hallucinates unsupported claims or ignores the question intent.
+
+## Core RAGAS Diagnostic Dimensions
+
+In our ongoing survey of RAG evaluation frameworks, four complementary metrics isolate these failure modes:
+
+- **Context Precision**: Measures whether ground-truth-relevant chunks are ranked near the top of $C$. High noise at low ranks wastes context budget and degrades attention.
+- **Context Recall**: Estimates what fraction of the ground-truth answer claims can be attributed to the retrieved context $C$:
+
+$$
+\text{Context Recall} = \frac{|\text{GT statements supported by } C|}{|\text{Total GT statements}|}
+$$
+
+- **Faithfulness**: Measures factual consistency of the generated answer $y$ strictly against $C$, penalizing claims that cannot be inferred from retrieved passages:
+
+$$
+\text{Faithfulness} = \frac{|\text{Claims in } y \text{ inferred from } C|}{|\text{Total claims in } y|}
+$$
+
+- **Answer Relevancy**: Checks whether $y$ directly addresses $q$ without off-topic padding or evasion.
+
+## Engineering Takeaways
+
+In production backends built with `FastAPI` and `ChromaDB`:
+
+- **Overlap-aware chunking + structural parsing** (e.g., `Unstructured.io`) matters more for Context Recall than swapping embedding models blindly.
+- **Caching** (Redis query/response caching + KV/token optimization) cuts latency by ~25%, while deterministic schema validation catches malformed outputs before they reach downstream users.
+- **Per-component regression sets** ensure retriever tweaks don't silently break faithfulness.

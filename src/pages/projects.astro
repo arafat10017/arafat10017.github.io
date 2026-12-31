@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { PROFILE } from "../data/profile";
+import { PROJECTS } from "../data/projects";
+
+const aiCount = PROJECTS.filter((p) => p.category === "ai-ml").length;
+const sysCount = PROJECTS.filter((p) => p.category === "systems").length;
+---
+
+<BaseLayout
+  title={`Projects — ${PROFILE.name}`}
+  description="Software engineering, distributed backend, and AI/ML projects by Abdur Rahman Arafat."
+>
+  <section class="space-y-4">
+    <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+      Projects
+    </h1>
+    <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+      Selected systems across applied computer vision, RAG & speech pipelines, and multi-tenant backend engineering.
+    </p>
+
+    <div role="tablist" aria-label="Filter projects by domain" class="flex flex-wrap gap-2 pt-2">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-filter="all"
+        class="filter-tab rounded-md border border-[var(--text)] bg-[var(--text)] px-3 py-1 font-mono text-xs text-[var(--bg)] transition-colors cursor-pointer"
+      >
+        All ({PROJECTS.length})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-filter="ai-ml"
+        class="filter-tab rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] cursor-pointer"
+      >
+        AI & ML ({aiCount})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-filter="systems"
+        class="filter-tab rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] cursor-pointer"
+      >
+        Systems & SWE ({sysCount})
+      </button>
+    </div>
+  </section>
+
+  <section class="mt-8 grid gap-4" id="projects-grid">
+    {PROJECTS.map((project) => <ProjectCard project={project} />)}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll("[data-filter]");
+    const cards = document.querySelectorAll("[data-project-card]");
+    if (!tabs.length || !cards.length) return;
+
+    const activeClasses = ["border-[var(--text)]", "bg-[var(--text)]", "text-[var(--bg)]"];
+    const inactiveClasses = ["border-[var(--border)]", "bg-[var(--bg)]", "text-[var(--text-muted)]"];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.getAttribute("data-filter");
+        tabs.forEach((t) => {
+          const isSelected = t === tab;
+          t.setAttribute("aria-selected", String(isSelected));
+          t.classList.remove(...(isSelected ? inactiveClasses : activeClasses));
+          t.classList.add(...(isSelected ? activeClasses : inactiveClasses));
+        });
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          const visible = filter === "all" || cat === filter;
+          card.classList.toggle("hidden", !visible);
+        });
+      });
+    });
+  })();
+</script>

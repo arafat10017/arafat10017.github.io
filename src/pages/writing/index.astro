@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PROFILE } from "../../data/profile";
+import { withBase } from "../../utils/url";
+
+const posts = (await getCollection("writing", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+---
+
+<BaseLayout
+  title={`Writing — ${PROFILE.name}`}
+  description="Technical notes on AI/ML engineering, RAG evaluation, computer vision, and backend systems."
+>
+  <section class="space-y-4">
+    <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+      Writing & Notes
+    </h1>
+    <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+      Concise engineering notes, paper takeaways, and system design write-ups.
+    </p>
+  </section>
+
+  <section class="mt-10">
+    {
+      posts.length === 0 ? (
+        <p class="text-sm text-[var(--text-muted)]">No notes published yet.</p>
+      ) : (
+        <ul class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {posts.map((post) => (
+            <li class="py-5">
+              <a href={withBase(`/writing/${post.id}`)} class="group block">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h2 class="text-base font-medium text-[var(--text)] group-hover:underline group-hover:underline-offset-4">
+                    {post.data.title}
+                  </h2>
+                  <div class="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[var(--text-subtle)]">
+                    {post.data.readingTime && <span>{post.data.readingTime} ·</span>}
+                    <time datetime={post.data.publishedAt.toISOString()}>
+                      {post.data.publishedAt.toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {post.data.description}
+                </p>
+                {post.data.tags.length > 0 && (
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    {post.data.tags.map((tag) => (
+                      <span class="rounded bg-[var(--badge-bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>

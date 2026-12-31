@@ -1,0 +1,267 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PROFILE } from "../data/profile";
+import { PROJECTS } from "../data/projects";
+import { PUBLICATIONS } from "../data/research";
+import { withBase } from "../utils/url";
+---
+
+<BaseLayout
+  title={`CV / Resume — ${PROFILE.name}`}
+  description="Unified Curriculum Vitae and downloadable role-specific CVs (AI/ML, Software Engineering, Academia) for Abdur Rahman Arafat."
+>
+  <section class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+        Curriculum Vitae
+      </h1>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">
+        {PROFILE.name} · {PROFILE.location}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      onclick="window.print()"
+      class="no-print self-start rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] cursor-pointer"
+    >
+      Print / Save PDF
+    </button>
+  </section>
+
+  <!-- Role-Specific PDF Downloads -->
+  <section class="no-print mt-8">
+    <h2 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+      Download Role-Specific PDF
+    </h2>
+    <div class="mt-3 grid gap-3 sm:grid-cols-3">
+      {
+        PROFILE.cvDocuments.map((doc) => (
+          <a
+            href={withBase(doc.href)}
+            download={doc.filename}
+            class="group flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-medium text-[var(--text)]">{doc.label}</span>
+                <span class="font-mono text-xs text-[var(--text-subtle)] group-hover:text-[var(--text)]">
+                  ↓
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                {doc.roleFocus}
+              </p>
+            </div>
+            <span class="mt-3 font-mono text-[11px] text-[var(--text-subtle)]">
+              PDF ↗
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="mt-12 space-y-5">
+    <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+      Experience
+    </h2>
+    <div class="space-y-6">
+      {
+        PROFILE.experience.map((exp) => (
+          <div>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="text-sm font-medium text-[var(--text)] sm:text-base">{exp.role}</h3>
+              <span class="font-mono text-xs tabular-nums text-[var(--text-subtle)]">
+                {exp.period}
+              </span>
+            </div>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+              {exp.organization} · {exp.location}
+            </p>
+            <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+              {exp.highlights.map((item) => (
+                <li class="flex gap-2">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-subtle)]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="mt-12 space-y-4">
+    <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+      Education
+    </h2>
+    {
+      PROFILE.education.map((edu) => (
+        <div>
+          <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="text-sm font-medium text-[var(--text)] sm:text-base">{edu.degree}</h3>
+            <span class="font-mono text-xs tabular-nums text-[var(--text-subtle)]">
+              {edu.period}
+            </span>
+          </div>
+          <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+            {edu.institution} · {edu.location}
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            <span class="font-medium text-[var(--text)]">Relevant Coursework:</span>{" "}
+            {edu.coursework.join(", ")}
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Publication -->
+  <section class="mt-12 space-y-4">
+    <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+      Publication
+    </h2>
+    {
+      PUBLICATIONS.map((pub) => (
+        <div class="text-sm leading-relaxed text-[var(--text-muted)]">
+          <p class="font-medium text-[var(--text)]">{pub.title}</p>
+          <p class="mt-1 text-xs">
+            {pub.venue} ({pub.venueMeta}, {pub.date}) ·{" "}
+            <a
+              href={pub.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text)]"
+            >
+              doi:{pub.doi}
+            </a>
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Skills -->
+  <section class="mt-12 space-y-4">
+    <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+      Technical Skills
+    </h2>
+    <dl class="space-y-3 text-sm">
+      {
+        PROFILE.skills.map((group) => (
+          <div class="grid gap-1 sm:grid-cols-4 sm:gap-4">
+            <dt class="font-mono text-xs font-medium text-[var(--text)] sm:pt-0.5">
+              {group.label}
+            </dt>
+            <dd class="text-xs leading-relaxed text-[var(--text-muted)] sm:col-span-3 sm:text-sm">
+              {group.items.join(" · ")}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Selected Projects Summary -->
+  <section class="mt-12 space-y-4">
+    <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-2.5">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+        Selected Projects
+      </h2>
+      <a
+        href={withBase("/projects")}
+        class="no-print font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+      >
+        Interactive view →
+      </a>
+    </div>
+    <ul class="space-y-2.5 text-sm">
+      {
+        PROJECTS.slice(0, 6).map((p) => (
+          <li class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <span class="font-medium text-[var(--text)]">{p.title}</span>
+              <span class="text-xs text-[var(--text-muted)]"> — {p.tagline}</span>
+            </div>
+            {p.repoUrl && (
+              <a
+                href={p.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 font-mono text-xs text-[var(--text-subtle)] underline decoration-[var(--border)] underline-offset-4 hover:text-[var(--text)]"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Achievements & Certification -->
+  <section class="mt-12 grid gap-8 sm:grid-cols-2">
+    <div class="space-y-3">
+      <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+        Achievements & Hackathons
+      </h2>
+      <ul class="space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+        {
+          PROFILE.achievements.map((item) => (
+            <li>
+              <span class="font-medium text-[var(--text)]">{item.title}</span> — {item.event}{" "}
+              <span class="font-mono tabular-nums text-[var(--text-subtle)]">({item.year})</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="border-b border-[var(--border)] pb-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-subtle)]">
+        Certification & Profiles
+      </h2>
+      <div class="text-xs leading-relaxed text-[var(--text-muted)]">
+        <p class="font-medium text-[var(--text)]">{PROFILE.certification.title}</p>
+        <p class="mt-0.5">
+          {PROFILE.certification.issuer} ·{" "}
+          <a
+            href={PROFILE.certification.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text)]"
+          >
+            Certificate ↗
+          </a>
+        </p>
+      </div>
+
+      <div class="pt-2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-subtle)]">
+          Competitive Programming & Kaggle
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {
+            PROFILE.codingProfiles.map((cp) => (
+              <li>
+                <a
+                  href={cp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                >
+                  <span>{cp.label}</span>
+                  <span class="text-[var(--text-subtle)]">({cp.handle})</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { PROFILE } from "../data/profile";
+import { withBase } from "../utils/url";
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { label: "Projects", href: withBase("/projects") },
+  { label: "Research", href: withBase("/research") },
+  { label: "Writing", href: withBase("/writing") },
+  { label: "CV", href: withBase("/cv") },
+];
+
+const isActive = (href: string) =>
+  pathname === href || pathname === `${href}/` || pathname.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+    <a
+      href={withBase("/")}
+      class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--text)] transition-opacity hover:opacity-75"
+    >
+      <span class="hidden sm:inline">{PROFILE.name}</span>
+      <span class="sm:hidden">{PROFILE.shortName}</span>
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-5">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "text-xs sm:text-sm transition-colors",
+                isActive(item.href)
+                  ? "font-medium text-[var(--text)] underline decoration-[var(--text)] decoration-1 underline-offset-6"
+                  : "text-[var(--text-muted)] hover:text-[var(--text)]",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
