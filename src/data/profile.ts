@@ -42,7 +42,8 @@ export const PROFILE = {
   location: "Dhaka, Bangladesh",
   email: "abdurrahmanarafat10017@gmail.com",
   siteUrl: "https://arafat10017.github.io",
-  bio: "Building production AI systems, fault-tolerant backend architectures, and applied computer vision & retrieval research. Currently engineering legal RAG pipelines and Bangla ASR services at AIMS Lab, UIU.",
+  photo: "/personalPhotos/Photo1.JPG",
+  bio: "Building production AI systems, fault-tolerant backend architectures, and applied computer vision & retrieval research—spanning legal RAG pipelines, Bangla ASR services, and fintech data platforms.",
   socials: {
     github: "https://github.com/Ranger-DRAX",
     linkedin: "https://linkedin.com/in/arafat10017",
@@ -82,7 +83,7 @@ export const PROFILE = {
       role: "Research Engineer",
       organization: "AIMS Lab, United International University",
       location: "Dhaka, Bangladesh",
-      period: "Aug 2026 – Present",
+      period: "August 2026 – November 2026",
       highlights: [
         "Architecting Police GPT, a RAG-driven AI automation platform supervised by Dr. Khondaker Abdullah Al Mamun for semantic search and grounded legal document review using Unstructured.io, ChromaDB, and LangChain.",
         "Engineered a production-ready Bangla ASR service by benchmarking open-source speech recognition models and fine-tuning an in-house model on Bangladeshi audio datasets for low-latency transcription APIs.",
