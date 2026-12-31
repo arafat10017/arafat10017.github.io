@@ -138,38 +138,52 @@ export const PROFILE = {
   ] satisfies EducationItem[],
   skills: [
     {
-      label: "Languages",
-      items: ["Python", "TypeScript", "JavaScript", "C#", "Java", "C", "SQL"],
+      label: "LLM applications & retrieval",
+      items: ["LangChain", "LangGraph", "LlamaIndex", "Unstructured", "ChromaDB", "FAISS", "Groq"],
     },
     {
-      label: "AI / ML & RAG",
+      label: "LLM tracing & evaluation",
+      items: ["LangSmith", "Ragas (currently exploring)"],
+    },
+    {
+      label: "Machine learning & deep learning",
       items: [
         "PyTorch",
         "TensorFlow",
-        "Hugging Face",
-        "LangChain",
-        "LangGraph",
-        "ChromaDB",
-        "FAISS",
-        "LangSmith",
-        "Scikit-learn",
+        "Keras",
+        "scikit-learn",
+        "XGBoost",
+        "Hugging Face Transformers",
+        "Sentence Transformers",
       ],
     },
     {
-      label: "Vision & Speech",
-      items: ["YOLO", "OpenCV", "Faster-Whisper", "OCR / Layout Parsing", "ASR", "TTS", "bnlp-toolkit"],
+      label: "Computer vision, speech & Bangla NLP",
+      items: ["OpenCV", "Ultralytics YOLO", "Mistral OCR", "faster-whisper", "bnlp-toolkit"],
     },
     {
-      label: "Backend & Systems",
-      items: ["FastAPI", "ASP.NET Core", "Django / DRF", "Node.js", "Express", "REST APIs", "JWT", "Redis"],
+      label: "Backend & APIs",
+      items: ["FastAPI", "Pydantic", "Django REST Framework", "Flask", "ASP.NET Core", "Node.js", "Express"],
     },
     {
-      label: "Frontend",
-      items: ["React", "Next.js", "Tailwind CSS", "React Native", "Zustand"],
+      label: "Databases & caching",
+      items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Redis"],
     },
     {
-      label: "Data & MLOps",
-      items: ["PostgreSQL", "MongoDB", "Elasticsearch", "Supabase", "Docker", "GitHub Actions", "Airflow", "MLflow"],
+      label: "Data analysis",
+      items: ["pandas", "NumPy", "Matplotlib", "Seaborn"],
+    },
+    {
+      label: "MLOps & developer tools",
+      items: ["MLflow", "Apache Airflow", "Docker", "Git"],
+    },
+    {
+      label: "Web & mobile",
+      items: ["React", "Next.js", "React Native", "Tailwind CSS", "Streamlit"],
+    },
+    {
+      label: "Languages",
+      items: ["Python", "C#", "SQL", "TypeScript", "JavaScript", "Java", "C"],
     },
   ] satisfies SkillGroup[],
   achievements: [

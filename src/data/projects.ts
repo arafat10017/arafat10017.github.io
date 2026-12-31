@@ -32,13 +32,63 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Ranger-DRAX/thesis_code_cattle",
   },
   {
+    slug: "invoice-document-intelligence",
+    title: "Invoice Document Intelligence",
+    tagline:
+      "End-to-end AI invoice ingestion, evidence-verified structured extraction, arithmetic validation, human review UI, and Reciprocal Rank Fusion hybrid search.",
+    category: "ai-ml",
+    categoryLabel: "AI & ML",
+    featured: true,
+    year: "2026",
+    stack: ["FastAPI", "Next.js", "PostgreSQL", "ChromaDB", "Redis", "Celery", "Tesseract OCR", "PyMuPDF"],
+    highlights: [
+      "Ingests digital/scanned PDFs (PyMuPDF, Poppler + Tesseract OCR), preprocessed images (OpenCV CLAHE), and multi-sheet spreadsheets (XLSX/XLS/CSV) with null-first extraction and verbatim evidence verification.",
+      "Validates line-item arithmetic, SHA-256/fuzzy duplicates, and indexes documents into PostgreSQL (tsvector) and ChromaDB for RRF hybrid search with a Next.js side-by-side review UI.",
+    ],
+    repoUrl: "https://github.com/Ranger-DRAX/invoice-document-intelligence",
+  },
+  {
+    slug: "little-english-buddy",
+    title: "Little English Buddy",
+    tagline:
+      "Child-safe English learning chatbot for ages 3–7 featuring a structured 33-activity curriculum, deterministic fallback, and math-gated parental controls.",
+    category: "ai-ml",
+    categoryLabel: "AI & ML",
+    featured: true,
+    year: "2026",
+    stack: ["FastAPI", "Next.js", "React", "Tailwind CSS", "SQLAlchemy", "PostgreSQL", "Groq"],
+    highlights: [
+      "Built with FastAPI (async SQLAlchemy) and Next.js 16, pairing a deterministic default provider and bounded Groq Llama-3.3-70b inference with a 5-tier child-safety ladder and PII redaction.",
+      "Includes a 3-level curriculum (33 activities), an 8/10 progression engine, inline SVG mascot (Pip), and parental analytics—verified across 71 automated backend, frontend, and E2E tests.",
+    ],
+    repoUrl: "https://github.com/Ranger-DRAX/Little-English-Buddy",
+    liveUrl: "https://brimsel-assesment.vercel.app/",
+  },
+  {
+    slug: "onbajar-frontend",
+    title: "Onbajar E-Commerce Frontend",
+    tagline:
+      "Typed Next.js App Router storefront with modular product, catalog, variant selection, SWR data fetching, and checkout flows.",
+    category: "systems",
+    categoryLabel: "Systems & SWE",
+    featured: true,
+    year: "2026",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "SWR"],
+    highlights: [
+      "Architected structured App Router routes across Home, Products, Product Details, and Checkout pages.",
+      "Built a reusable UI component system for product cards, responsive grids, Framer Motion transitions, and persistent Zustand cart/quantity controls.",
+    ],
+    repoUrl: "https://github.com/Ranger-DRAX/onbajar-frontend",
+    liveUrl: "https://onbajar-frontend.vercel.app/",
+  },
+  {
     slug: "asr-ocr-pipeline",
     title: "ASR-OCR Pipeline",
     tagline:
       "Dual-endpoint AI service for Bengali/English speech transcription and evidence-preserving medical lab report extraction.",
     category: "ai-ml",
     categoryLabel: "AI & ML",
-    featured: true,
+    featured: false,
     year: "2026",
     stack: ["FastAPI", "Faster-Whisper", "Mistral OCR", "Groq", "Pydantic"],
     highlights: [
@@ -48,28 +98,13 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Ranger-DRAX/asr-ocr-pipeline",
   },
   {
-    slug: "sentinel-iam",
-    title: "SentinelIAM",
-    tagline:
-      "Centralized multi-tenant B2B identity and access management REST API with policy-based authorization and audit trails.",
-    category: "systems",
-    categoryLabel: "Systems & SWE",
-    featured: true,
-    year: "2026",
-    stack: ["C#", "ASP.NET Core", "PostgreSQL", "Redis", "Docker"],
-    highlights: [
-      "Implemented JWT refresh token rotation, policy-based access control, and tenant-isolated PostgreSQL data models.",
-      "Engineered immutable compliance audit trails using EF Core interceptors, Redis token revocation blacklists, structured Serilog logging, and Swagger docs.",
-    ],
-  },
-  {
     slug: "fintech-wallet-engine",
     title: "Fintech Wallet Engine",
     tagline:
       "Multi-tenant ledger and wallet REST API engineered for atomic transfers, strict concurrency safety, and double-spend prevention.",
     category: "systems",
     categoryLabel: "Systems & SWE",
-    featured: true,
+    featured: false,
     year: "2026",
     stack: ["Django", "DRF", "PostgreSQL", "Docker"],
     highlights: [
@@ -128,21 +163,20 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/uthsobcb/cropintel",
   },
   {
-    slug: "onbajar-frontend",
-    title: "Onbajar E-Commerce Frontend",
+    slug: "movie-ticket-service",
+    title: "Movie Ticket Service",
     tagline:
-      "Typed Next.js App Router storefront with modular product, catalog, variant selection, and checkout flows.",
+      "Web-based cinema ticketing service for browsing movies, managing showtimes, selecting seats, and booking tickets.",
     category: "systems",
     categoryLabel: "Systems & SWE",
     featured: false,
-    year: "2026",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand"],
+    year: "2025",
+    stack: ["Python", "Flask", "MySQL", "HTML/Jinja2", "SQL"],
     highlights: [
-      "Architected structured App Router routes across Home, Products, Product Details, and Checkout pages.",
-      "Built a reusable UI component system for product cards, responsive grids, and persistent Zustand cart/quantity controls.",
+      "Built server-rendered Flask routes and Jinja2 templates backed by a relational MySQL schema for user profiles, movie catalogs, and ticket reservations.",
+      "Implemented showtime selection, seat reservation workflows, and session handling with SQL-backed persistence.",
     ],
-    repoUrl: "https://github.com/Ranger-DRAX/onbajar-frontend",
-    liveUrl: "https://onbajar-frontend.vercel.app/",
+    repoUrl: "https://github.com/Ranger-DRAX/Movie-Ticket-Service",
   },
   {
     slug: "vet-connect-medi-care",
