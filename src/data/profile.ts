@@ -41,7 +41,7 @@ export const PROFILE = {
   status: "Open to SWE, AI/ML & Research roles",
   location: "Dhaka, Bangladesh",
   email: "abdurrahmanarafat10017@gmail.com",
-  siteUrl: "https://ranger-drax.github.io",
+  siteUrl: "https://arafat10017.github.io",
   bio: "Building production AI systems, fault-tolerant backend architectures, and applied computer vision & retrieval research. Currently engineering legal RAG pipelines and Bangla ASR services at AIMS Lab, UIU.",
   socials: {
     github: "https://github.com/Ranger-DRAX",
